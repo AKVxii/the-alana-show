@@ -2183,3 +2183,136 @@ body:has(.hero#home) .portrait-caption strong {
     border-radius: 25px;
   }
 }
+
+/* Navy, ivory and brushed gold for the show's editorial identity. */
+:root {
+  --logo-ink: #101d31;
+  --logo-espresso: #14263e;
+  --logo-gold: #795b25;
+  --logo-gold-bright: #d2b47d;
+  --brand-ink: #101d31;
+  --brand-espresso: #14263e;
+  --brand-gold: #795b25;
+  --brand-gold-bright: #d2b47d;
+}
+
+.site-header .brand {
+  width: max-content;
+  height: auto;
+  flex: 0 0 auto;
+  padding-block: 8px;
+  overflow: visible;
+  background: none;
+  border-bottom: 2px solid var(--logo-gold-bright);
+}
+
+.site-header .brand > .brand-copy {
+  position: static !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  clip: auto !important;
+}
+
+.site-header .brand-copy strong {
+  color: var(--logo-ink);
+  font: 500 clamp(1.55rem, 3vw, 2.25rem)/1.03 var(--serif);
+  letter-spacing: -.045em;
+  text-transform: none;
+}
+
+.site-header .brand-copy > span {
+  display: none;
+}
+
+.watch-section .featured-player {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(20px, 2.8vw, 40px);
+  padding: clamp(18px, 3vw, 44px);
+  color: #f9f4eb;
+  background: #101d31;
+  border: 1px solid #33445a;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.watch-section .featured-player:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.watch-section .featured-player::before {
+  content: none;
+}
+
+.watch-section .featured-meta {
+  display: grid;
+  justify-content: stretch;
+  min-width: 0;
+  gap: 16px;
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+.watch-section .featured-meta h3 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(1.85rem, 3.2vw, 3.4rem);
+  line-height: 1.04;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+
+.watch-section .featured-meta p,
+.watch-section .featured-stats {
+  color: #d3dbe4;
+  line-height: 1.6;
+}
+
+.watch-section .featured-meta .button-gold {
+  color: #101d31;
+  background: #e2c591;
+  border-color: #e2c591;
+  box-shadow: none;
+}
+
+.watch-section .featured-meta .button-gold:hover {
+  color: #101d31;
+  background: #f1dcb8;
+}
+
+.watch-section .featured-meta .button-ghost {
+  color: #f9f4eb;
+  background: transparent;
+  border-color: #a58b61;
+}
+
+.watch-section .featured-meta .button-ghost[hidden] {
+  display: none;
+}
+
+.watch-section .featured-player .player-frame {
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  border: 1px solid #a58b61;
+  --video-label-display: none;
+}
+
+@media (max-width: 860px) {
+  .watch-section .featured-player {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .watch-section .featured-conversation-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

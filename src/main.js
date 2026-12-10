@@ -18,7 +18,6 @@ import { loadYouTubeFeed } from "./lib/youtube-feed.js";
 import { setupNewsletter } from "./newsletter.js";
 
 const FEATURED_CONVERSATION_VIDEO_ID = "OMIQxss58UE";
-const FEATURED_CONVERSATION_PATH = "/episodes/grady-judd";
 const app = document.querySelector("#app");
 
 app.innerHTML = `
@@ -170,7 +169,9 @@ function updateFeatured(episode) {
   const description = document.querySelector("[data-featured-description]");
   const statsNode = document.querySelector("[data-featured-stats]");
   const link = document.querySelector("[data-featured-link]");
-  const detailPath = episode.detailPath || FEATURED_CONVERSATION_PATH;
+  const guestLink = document.querySelector("[data-featured-guest]");
+  const guestId = episode.guestIds?.length === 1 ? episode.guestIds[0] : "";
+  const detailPath = episode.detailPath || `https://www.youtube.com/watch?v=${episode.videoId}`;
   if (video) {
     video.setAttribute("data-title", episode.title);
     video.src = `https://www.youtube-nocookie.com/embed/${episode.videoId}?rel=0`;
@@ -179,7 +180,14 @@ function updateFeatured(episode) {
   if (description) description.textContent = excerpt(episode.deck || episode.description, 250) || "A featured conversation from The Alana Show.";
   if (link) {
     link.href = detailPath;
-    link.dataset.trackLabel = episode.title || "Sheriff Grady Judd";
+    link.dataset.trackLabel = episode.title || "Featured conversation";
+  }
+  if (guestLink) {
+    guestLink.hidden = !guestId;
+    if (guestId) {
+      guestLink.href = `/guests/${encodeURIComponent(guestId)}`;
+      guestLink.dataset.trackLabel = episode.guestNames?.[0] || guestId;
+    }
   }
   const stats = [formatDate(episode.publishedAt), episode.viewCount ? `${compactNumber(episode.viewCount)} views` : ""].filter(Boolean);
   if (statsNode) statsNode.textContent = stats.join(" · ");

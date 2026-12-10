@@ -70,13 +70,23 @@ export function Episodes() {
       <div class="shell">
         <div class="section-heading watch-heading">
           <div>
-            <p class="eyebrow"><span></span> Watch now</p>
             <h2>Featured Conversation</h2>
           </div>
         </div>
 
         <div class="editorial-pair editorial-pair-minimal">
           <article class="featured-player" data-featured>
+            <div class="featured-meta">
+              <div>
+                <h3 data-featured-title>Sheriff Grady Judd on Flock Cameras, Amendment 3 &amp; Florida Property-Tax Reform</h3>
+                <p data-featured-description>Polk County Sheriff Grady Judd joins Alana K. Vandeveer to discuss property-tax reform, Amendment 3, Flock license-plate readers, public safety, privacy, crime reduction, and growth.</p>
+                <div class="featured-conversation-actions">
+                  <a class="button button-gold" data-featured-link href="/episodes/grady-judd" data-track-event="Homepage Featured Conversation" data-track-location="homepage" data-track-label="Sheriff Grady Judd">Explore the full conversation ${icon("arrow")}</a>
+                  <a class="button button-ghost" data-featured-guest href="/guests/grady-judd" data-track-event="Homepage Featured Guest" data-track-location="homepage" data-track-label="Sheriff Grady Judd">Meet the guest</a>
+                </div>
+              </div>
+              <div class="featured-stats" data-featured-stats></div>
+            </div>
             <div class="player-frame">
               <featured-video
                 data-featured-video
@@ -84,18 +94,6 @@ export function Episodes() {
                 data-title="Sheriff Grady Judd on Flock Cameras, Amendment 3 &amp; Florida Property-Tax Reform">
                 <a href="/episodes/grady-judd">Watch the Sheriff Grady Judd conversation on The Alana Show</a>
               </featured-video>
-            </div>
-            <div class="featured-meta">
-              <div>
-                <span class="content-label">New this week</span>
-                <h3 data-featured-title>Sheriff Grady Judd on Flock Cameras, Amendment 3 &amp; Florida Property-Tax Reform</h3>
-                <p data-featured-description>Polk County Sheriff Grady Judd joins Alana K. Vandeveer to discuss property-tax reform, Amendment 3, Flock license-plate readers, public safety, privacy, crime reduction, and growth.</p>
-                <div class="featured-conversation-actions">
-                  <a class="button button-gold" data-featured-link href="/episodes/grady-judd" data-track-event="Homepage Featured Conversation" data-track-location="homepage" data-track-label="Sheriff Grady Judd">Explore the full conversation ${icon("arrow")}</a>
-                  <a class="button button-ghost" href="/guests/grady-judd" data-track-event="Homepage Featured Guest" data-track-location="homepage" data-track-label="Sheriff Grady Judd">Meet the guest</a>
-                </div>
-              </div>
-              <div class="featured-stats" data-featured-stats></div>
             </div>
           </article>
         </div>
