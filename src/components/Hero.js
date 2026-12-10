@@ -13,7 +13,7 @@ export function Hero() {
           <p class="eyebrow"><span></span> Alana K. Vandeveer</p>
           <h1>
             <span class="title-small">The</span>
-            <span class="title-main">ALANA</span>
+            <span class="title-main">Alana</span>
             <span class="title-show">Show</span>
           </h1>
           <p class="hero-line">All over the <em>map</em> so you don’t have to be.</p>

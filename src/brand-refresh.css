@@ -2316,3 +2316,142 @@ body:has(.hero#home) .portrait-caption strong {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* A layered navy masthead with translucent accents and readable solid type. */
+body:has(.hero#home) .hero#home {
+  min-height: 0;
+  padding: clamp(40px, 7vw, 100px) 0;
+  color: #f9f4eb;
+  background:
+    radial-gradient(ellipse at 76% 38%, #324b65 0%, transparent 49%),
+    linear-gradient(135deg, #0b1423, #172b44 70%, #0e1b2d);
+}
+
+body:has(.hero#home) .hero#home::before,
+body:has(.hero#home) .hero#home::after,
+body:has(.hero#home) .hero#home .editorial-ticker,
+body:has(.hero#home) .portrait-stage::before,
+body:has(.hero#home) .portrait-stage::after,
+body:has(.hero#home) .watch-section::before {
+  display: none;
+}
+
+body:has(.hero#home) .hero#home .hero-grid {
+  min-height: 0;
+  padding-block: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .86fr);
+  gap: clamp(28px, 7vw, 96px);
+  align-items: center;
+}
+
+body:has(.hero#home) .hero#home .hero-copy {
+  padding: 0;
+}
+
+body:has(.hero#home) .hero#home h1 {
+  width: auto;
+  aspect-ratio: auto;
+  margin: 16px 0 22px;
+  color: #f9f4eb;
+  background: none;
+  filter: none;
+  font: 500 clamp(3.25rem, 7vw, 7rem)/.94 var(--serif);
+  letter-spacing: -.06em;
+  text-wrap: balance;
+}
+
+body:has(.hero#home) .hero#home h1 > span {
+  position: static !important;
+  display: inline;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  clip: auto !important;
+  white-space: normal !important;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-shadow: none;
+  text-transform: none;
+}
+
+body:has(.hero#home) .hero#home .eyebrow,
+body:has(.hero#home) .hero#home .hero-line em {
+  color: #e2c591;
+}
+
+body:has(.hero#home) .hero#home .hero-line {
+  color: #f9f4eb;
+}
+
+body:has(.hero#home) .hero#home .hero-intro,
+body:has(.hero#home) .hero#home .hero-credentials {
+  color: #d9e1eb;
+}
+
+body:has(.hero#home) .hero#home .button-gold {
+  border-color: #e2c591;
+  color: #101d31;
+  background: #e2c591;
+  box-shadow: none;
+}
+
+body:has(.hero#home) .hero#home .button-ghost {
+  border-color: #a4b1c3;
+  color: #f9f4eb;
+  background: rgba(255, 255, 255, .07);
+}
+
+body:has(.hero#home) .hero#home .button-gold:hover {
+  background: #f1dcb8;
+}
+
+body:has(.hero#home) .hero#home .button-ghost:hover {
+  background: rgba(255, 255, 255, .17);
+}
+
+body:has(.hero#home) .hero#home .portrait-stage {
+  width: min(100%, 410px);
+  min-height: 0;
+  padding: 12px;
+  border: 1px solid rgba(226, 197, 145, .4);
+  border-radius: 8px;
+  background: rgba(239, 231, 214, .08);
+  box-shadow: 0 25px 72px rgba(0, 0, 0, .32);
+}
+
+body:has(.hero#home) .hero#home .portrait-frame {
+  width: 100%;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+body:has(.hero#home) .hero#home .portrait-caption {
+  position: static;
+  width: 100%;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(12, 23, 39, .55);
+  box-shadow: none;
+}
+
+body:has(.hero#home) .hero#home .portrait-caption span {
+  color: #e2c591;
+}
+
+body:has(.hero#home) .hero#home .portrait-caption strong {
+  color: #f9f4eb;
+}
+
+@media (max-width: 760px) {
+  body:has(.hero#home) .hero#home .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body:has(.hero#home) .hero#home .portrait-stage {
+    width: min(100%, 340px);
+  }
+}
