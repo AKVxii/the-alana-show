@@ -1,0 +1,2 @@
+# Keep Node test files out of Vercel's API function discovery.
+/api/*.test.js
