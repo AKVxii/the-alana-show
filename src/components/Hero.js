@@ -18,7 +18,7 @@ export function Hero() {
           </h1>
           <p class="hero-line">All over the <em>map</em> so you don’t have to be.</p>
           <p class="hero-intro">
-            Conversations that matter. Voices worth hearing. Based in South Florida, with guests and perspectives from across America.
+            Hi, I’m Alana. Glad you’re here. I sit down with people from all over to hear what they do, what they’ve learned, and what’s on their minds.
           </p>
 
           <div class="hero-actions">

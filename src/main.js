@@ -7,7 +7,6 @@ import { Contact } from "./components/Contact.js";
 import { Footer } from "./components/Footer.js";
 import { SearchDialog } from "./components/SearchDialog.js";
 import { icon } from "./lib/icons.js";
-import { site } from "./data/site.js";
 import { enrichEpisode, episodes as editorialEpisodes } from "./data/catalog.js";
 import { compactNumber, escapeHtml, excerpt, formatDate, formatDuration, isValidWebsiteOrSocial, nextBroadcastLabel, normalizeWebsiteOrSocial } from "./lib/utils.js";
 import { mergeEpisodeSources, searchEpisodes } from "./lib/episode-search.js";
@@ -121,15 +120,12 @@ function setupInquiryLinks() {
 
 function episodeCard(episode) {
   const enriched = enrichEpisode(episode);
-  const youtubeUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(enriched.videoId)}`;
-  const cardUrl = enriched.detailPath || youtubeUrl;
-  const external = !enriched.detailPath;
-  const linkAttrs = external ? ' target="_blank" rel="noopener"' : "";
+  const cardUrl = enriched.detailPath || "/episodes/";
   const dateLabel = formatDate(enriched.publishedAt) || "Verified conversation";
   const summary = excerpt(enriched.deck || enriched.description, 120) || "A verified conversation from The Alana Show archive.";
   return `
     <article class="episode-card">
-      <a class="episode-thumb" href="${cardUrl}"${linkAttrs} aria-label="Watch ${escapeHtml(enriched.title)}">
+      <a class="episode-thumb" href="${cardUrl}" aria-label="Watch ${escapeHtml(enriched.title)}">
         ${EpisodeThumbnail(enriched, { latest: false })}
         <span class="episode-play">${icon("play")}</span>
         <small>${escapeHtml(formatDuration(enriched.durationSeconds))}</small>
@@ -138,7 +134,7 @@ function episodeCard(episode) {
         <span>${escapeHtml(dateLabel)}</span>
         <h3>${escapeHtml(enriched.title)}</h3>
         <p>${escapeHtml(summary)}</p>
-        <a href="${cardUrl}"${linkAttrs}>Watch conversation ${icon("arrow")}</a>
+        <a href="${cardUrl}">Watch conversation ${icon("arrow")}</a>
       </div>
     </article>
   `;
@@ -171,7 +167,7 @@ function updateFeatured(episode) {
   const link = document.querySelector("[data-featured-link]");
   const guestLink = document.querySelector("[data-featured-guest]");
   const guestId = episode.guestIds?.length === 1 ? episode.guestIds[0] : "";
-  const detailPath = episode.detailPath || `https://www.youtube.com/watch?v=${episode.videoId}`;
+  const detailPath = episode.detailPath || "/episodes/";
   if (video) {
     video.setAttribute("data-title", episode.title);
     video.src = `https://www.youtube-nocookie.com/embed/${episode.videoId}?rel=0`;
@@ -210,16 +206,8 @@ function updateLatest(episode) {
   if (title) title.textContent = enriched.title;
   if (description) description.textContent = excerpt(enriched.deck || enriched.description, 145) || "A verified conversation from The Alana Show archive.";
   if (link) {
-    const internal = Boolean(enriched.detailPath);
-    link.href = enriched.detailPath || `https://www.youtube.com/watch?v=${enriched.videoId}`;
+    link.href = enriched.detailPath || "/episodes/";
     link.dataset.trackLabel = enriched.title || "latest";
-    if (internal) {
-      link.removeAttribute("target");
-      link.removeAttribute("rel");
-    } else {
-      link.target = "_blank";
-      link.rel = "noopener";
-    }
   }
 }
 
@@ -250,13 +238,11 @@ async function loadYouTube() {
 }
 
 function searchResult(episode) {
-  const youtubeUrl = `https://www.youtube.com/watch?v=${encodeURIComponent(episode.videoId)}`;
-  const resultUrl = episode.detailPath || youtubeUrl;
-  const external = !episode.detailPath;
+  const resultUrl = episode.detailPath || "/episodes/";
   const categories = (episode.categories || []).slice(0, 3);
   const dateLabel = formatDate(episode.publishedAt) || "Verified conversation";
   const summary = excerpt(episode.deck || episode.description, 110) || "A verified conversation from The Alana Show archive.";
-  return `<a class="search-result" href="${resultUrl}"${external ? ' target="_blank" rel="noopener"' : ""}>
+  return `<a class="search-result" href="${resultUrl}">
     <span class="search-result-media">${EpisodeThumbnail(episode, { latest: false })}</span>
     <span><small>${escapeHtml(dateLabel)}</small><strong>${escapeHtml(episode.title)}</strong><p>${escapeHtml(summary)}</p>${categories.length ? `<span class="search-categories">${categories.map(category => `<span>${escapeHtml(category)}</span>`).join("")}</span>` : ""}</span>
     ${icon("arrow")}
@@ -269,7 +255,7 @@ function renderSearchResults(query, category = state.selectedCategory) {
   if (!container) return 0;
   if (!state.episodes.length) {
     if (status) status.textContent = "The conversation archive is temporarily unavailable.";
-    container.innerHTML = `<div class="search-empty"><p>The conversation archive is temporarily unavailable.</p><a href="${site.youtube}" target="_blank" rel="noopener">Visit The Alana Show on YouTube ${icon("arrow")}</a></div>`;
+    container.innerHTML = `<div class="search-empty"><p>The conversation archive is temporarily unavailable.</p><a href="/episodes/">Browse all conversations ${icon("arrow")}</a></div>`;
     return 0;
   }
   const matches = searchEpisodes(state.episodes, query, category);

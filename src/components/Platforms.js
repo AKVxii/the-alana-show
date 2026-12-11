@@ -12,7 +12,7 @@ export function Platforms() {
           <p>Watch and listen worldwide to wide-ranging conversations hosted from South Florida.</p>
         </div>
         <ul class="worldwide-platforms" aria-label="Watch and listen to The Alana Show">
-          ${site.platforms.filter(platform => !platform.inquiry).map(platform => `
+          ${site.platforms.filter(platform => !platform.inquiry && platform.icon !== "youtube").map(platform => `
             <li><a class="worldwide-platform" href="${platform.url}" target="_blank" rel="noopener noreferrer">
               <span class="worldwide-icon">${icon(platform.icon)}</span>
               <span><strong>${platform.name}</strong><small>${platform.detail}</small></span>

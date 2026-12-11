@@ -32,7 +32,7 @@ for (const needle of [
 for (const needle of [
   'FEATURED_CONVERSATION_VIDEO_ID = "OMIQxss58UE"',
   'state.episodes.find(episode => episode.videoId === FEATURED_CONVERSATION_VIDEO_ID) || data.featured',
-  'link.href = enriched.detailPath || `https://www.youtube.com/watch?v=${enriched.videoId}`'
+  'link.href = enriched.detailPath || "/episodes/"'
 ]) {
   if (!main.includes(needle)) errors.push(`Homepage routing logic is missing: ${needle}`);
 }
@@ -47,7 +47,7 @@ if (!youtubeApi.includes('FEATURED_CONVERSATION_VIDEO_ID = "OMIQxss58UE"')) {
 for (const needle of [
   'static-current-conversation',
   'Sheriff Grady Judd on Flock cameras, Amendment 3 and Florida property-tax reform',
-  'https://www.youtube.com/watch?v=OMIQxss58UE',
+  'href="/episodes/grady-judd"',
   '/guests/grady-judd'
 ]) {
   if (!home.includes(needle)) errors.push(`Crawler-visible homepage promotion is missing: ${needle}`);
