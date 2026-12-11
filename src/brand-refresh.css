@@ -2231,9 +2231,9 @@ body:has(.hero#home) .portrait-caption strong {
   align-items: center;
   gap: clamp(20px, 2.8vw, 40px);
   padding: clamp(18px, 3vw, 44px);
-  color: #f9f4eb;
-  background: #101d31;
-  border: 1px solid #33445a;
+  color: #14263e;
+  background: linear-gradient(120deg, #fffdf9, #eef5f8);
+  border: 1px solid #d9c9ae;
   border-radius: 4px;
   box-shadow: none;
 }
@@ -2269,7 +2269,7 @@ body:has(.hero#home) .portrait-caption strong {
 
 .watch-section .featured-meta p,
 .watch-section .featured-stats {
-  color: #d3dbe4;
+  color: #42556a;
   line-height: 1.6;
 }
 
@@ -2286,8 +2286,8 @@ body:has(.hero#home) .portrait-caption strong {
 }
 
 .watch-section .featured-meta .button-ghost {
-  color: #f9f4eb;
-  background: transparent;
+  color: #14263e;
+  background: rgba(255, 255, 255, .55);
   border-color: #a58b61;
 }
 
@@ -2317,14 +2317,14 @@ body:has(.hero#home) .portrait-caption strong {
   }
 }
 
-/* A layered navy masthead with translucent accents and readable solid type. */
+/* A bright coastal masthead with translucent accents and navy type. */
 body:has(.hero#home) .hero#home {
   min-height: 0;
   padding: clamp(40px, 7vw, 100px) 0;
-  color: #f9f4eb;
+  color: #14263e;
   background:
-    radial-gradient(ellipse at 76% 38%, #324b65 0%, transparent 49%),
-    linear-gradient(135deg, #0b1423, #172b44 70%, #0e1b2d);
+    radial-gradient(ellipse at 78% 35%, #dcebf2 0%, transparent 55%),
+    linear-gradient(125deg, #fffdf9 18%, #faf4e9 67%, #edf5f8);
 }
 
 body:has(.hero#home) .hero#home::before,
@@ -2352,7 +2352,7 @@ body:has(.hero#home) .hero#home h1 {
   width: auto;
   aspect-ratio: auto;
   margin: 16px 0 22px;
-  color: #f9f4eb;
+  color: #14263e;
   background: none;
   filter: none;
   font: 500 clamp(3.25rem, 7vw, 7rem)/.94 var(--serif);
@@ -2378,20 +2378,20 @@ body:has(.hero#home) .hero#home h1 > span {
 
 body:has(.hero#home) .hero#home .eyebrow,
 body:has(.hero#home) .hero#home .hero-line em {
-  color: #e2c591;
+  color: #795b25;
 }
 
 body:has(.hero#home) .hero#home .hero-line {
-  color: #f9f4eb;
+  color: #14263e;
 }
 
 body:has(.hero#home) .hero#home .hero-intro,
 body:has(.hero#home) .hero#home .hero-credentials {
-  color: #d9e1eb;
+  color: #42556a;
 }
 
 body:has(.hero#home) .hero#home .button-gold {
-  border-color: #e2c591;
+  border-color: #795b25;
   color: #101d31;
   background: #e2c591;
   box-shadow: none;
@@ -2399,8 +2399,8 @@ body:has(.hero#home) .hero#home .button-gold {
 
 body:has(.hero#home) .hero#home .button-ghost {
   border-color: #a4b1c3;
-  color: #f9f4eb;
-  background: rgba(255, 255, 255, .07);
+  color: #14263e;
+  background: rgba(255, 255, 255, .55);
 }
 
 body:has(.hero#home) .hero#home .button-gold:hover {
@@ -2408,21 +2408,27 @@ body:has(.hero#home) .hero#home .button-gold:hover {
 }
 
 body:has(.hero#home) .hero#home .button-ghost:hover {
-  background: rgba(255, 255, 255, .17);
+  background: rgba(255, 255, 255, .9);
 }
 
 body:has(.hero#home) .hero#home .portrait-stage {
   width: min(100%, 410px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-self: center;
+  height: auto;
   min-height: 0;
   padding: 12px;
   border: 1px solid rgba(226, 197, 145, .4);
   border-radius: 8px;
-  background: rgba(239, 231, 214, .08);
-  box-shadow: 0 25px 72px rgba(0, 0, 0, .32);
+  background: rgba(255, 255, 255, .52);
+  box-shadow: 0 20px 54px rgba(43, 67, 86, .16);
 }
 
 body:has(.hero#home) .hero#home .portrait-frame {
+  position: relative;
   width: 100%;
+  aspect-ratio: 500 / 581;
   border: 0;
   border-radius: 4px;
   box-shadow: none;
@@ -2434,16 +2440,16 @@ body:has(.hero#home) .hero#home .portrait-caption {
   margin-top: 10px;
   border: 0;
   border-radius: 3px;
-  background: rgba(12, 23, 39, .55);
+  background: rgba(255, 255, 255, .68);
   box-shadow: none;
 }
 
 body:has(.hero#home) .hero#home .portrait-caption span {
-  color: #e2c591;
+  color: #795b25;
 }
 
 body:has(.hero#home) .hero#home .portrait-caption strong {
-  color: #f9f4eb;
+  color: #14263e;
 }
 
 @media (max-width: 760px) {
