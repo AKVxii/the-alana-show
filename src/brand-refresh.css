@@ -2319,8 +2319,15 @@ body:has(.hero#home) .portrait-caption strong {
 
 /* A bright coastal masthead with translucent accents and navy type. */
 body:has(.hero#home) .site-header {
-  position: sticky;
-  top: 0;
+  position: relative;
+  inset: auto;
+}
+
+@media (max-width: 960px) {
+  body:has(.hero#home) .site-header .primary-nav {
+    position: absolute;
+    inset: 100% 0 auto;
+  }
 }
 
 body:has(.hero#home) .site-header .header-inner {
