@@ -34,9 +34,8 @@ export function Footer({ fromSubpage = false } = {}) {
         </div>
       </div>
 
-      ${fromSubpage ? "" : '<p class="shell">Could’ve been funny. Thank The Lord.</p>'}
       <div class="shell footer-bottom">
-        <span>© <span data-year></span> The Alana Show / Alana K. Vandeveer. All rights reserved.</span>
+        <span>© <span data-year></span> The Alana Show / Alana K. Vandeveer. All rights reserved.${fromSubpage ? "" : ' <small>· Could’ve been funny. Thank The Lord.</small>'}</span>
         <span><a href="/standards/">Standards</a> · <a href="/privacy/">Privacy</a> · <a href="/accessibility/">Accessibility</a> · <a href="${site.social.instagram}" target="_blank" rel="noopener">Instagram</a></span>
       </div>
     </footer>
