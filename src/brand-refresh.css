@@ -2320,7 +2320,7 @@ body:has(.hero#home) .portrait-caption strong {
 /* A bright coastal masthead with translucent accents and navy type. */
 body:has(.hero#home) .hero#home {
   min-height: 0;
-  padding: clamp(40px, 7vw, 100px) 0;
+  padding: clamp(30px, 4vw, 58px) 0;
   color: #14263e;
   background:
     radial-gradient(ellipse at 78% 35%, #dcebf2 0%, transparent 55%),
@@ -2329,6 +2329,7 @@ body:has(.hero#home) .hero#home {
 
 body:has(.hero#home) .hero#home::before,
 body:has(.hero#home) .hero#home::after,
+body:has(.hero#home) .hero#home .title-show::after,
 body:has(.hero#home) .hero#home .editorial-ticker,
 body:has(.hero#home) .portrait-stage::before,
 body:has(.hero#home) .portrait-stage::after,
@@ -2338,9 +2339,10 @@ body:has(.hero#home) .watch-section::before {
 
 body:has(.hero#home) .hero#home .hero-grid {
   min-height: 0;
+  width: min(calc(100% - 48px), 1140px);
   padding-block: 0;
-  grid-template-columns: minmax(0, 1fr) minmax(0, .86fr);
-  gap: clamp(28px, 7vw, 96px);
+  grid-template-columns: minmax(0, 1fr) minmax(260px, .62fr);
+  gap: clamp(24px, 5vw, 64px);
   align-items: center;
 }
 
@@ -2355,7 +2357,7 @@ body:has(.hero#home) .hero#home h1 {
   color: #14263e;
   background: none;
   filter: none;
-  font: 500 clamp(3.25rem, 7vw, 7rem)/.94 var(--serif);
+  font: 500 clamp(2.65rem, 5vw, 4.75rem)/.94 var(--serif);
   letter-spacing: -.06em;
   text-wrap: balance;
 }
@@ -2412,7 +2414,8 @@ body:has(.hero#home) .hero#home .button-ghost:hover {
 }
 
 body:has(.hero#home) .hero#home .portrait-stage {
-  width: min(100%, 410px);
+  width: min(100%, 318px);
+  justify-self: center;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-self: center;
@@ -2458,6 +2461,6 @@ body:has(.hero#home) .hero#home .portrait-caption strong {
   }
 
   body:has(.hero#home) .hero#home .portrait-stage {
-    width: min(100%, 340px);
+    width: min(100%, 270px);
   }
 }
