@@ -2480,3 +2480,37 @@ body:has(.hero#home) .hero#home .portrait-caption strong {
     width: min(100%, 270px);
   }
 }
+
+/* Faint photography at the page edges as the homepage scrolls. */
+body:has(.hero#home)::before,
+body:has(.hero#home)::after {
+  content: "";
+  position: fixed;
+  z-index: 3;
+  width: clamp(140px, 28vw, 440px);
+  aspect-ratio: 4 / 3;
+  pointer-events: none;
+  background: center / cover no-repeat;
+  opacity: .065;
+  mask-image: radial-gradient(ellipse, #000 25%, transparent 73%);
+}
+
+body:has(.hero#home)::before {
+  left: -3vw;
+  top: 16vh;
+  background-image: url("/assets/archive-chamber.webp");
+}
+
+body:has(.hero#home)::after {
+  right: -3vw;
+  bottom: 6vh;
+  background-image: url("/assets/archive-garden.webp");
+}
+
+@media (max-width: 600px) {
+  body:has(.hero#home)::before,
+  body:has(.hero#home)::after {
+    width: 45vw;
+    opacity: .045;
+  }
+}
