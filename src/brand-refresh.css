@@ -2481,7 +2481,7 @@ body:has(.hero#home) .hero#home .portrait-caption strong {
   }
 }
 
-/* Faint photography at the page edges as the homepage scrolls. */
+/* Faint photography centered in the viewport while the homepage scrolls. */
 body:has(.hero#home)::before,
 body:has(.hero#home)::after {
   content: "";
@@ -2491,19 +2491,19 @@ body:has(.hero#home)::after {
   aspect-ratio: 4 / 3;
   pointer-events: none;
   background: center / cover no-repeat;
-  opacity: .065;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: .045;
   mask-image: radial-gradient(ellipse, #000 25%, transparent 73%);
 }
 
 body:has(.hero#home)::before {
-  left: -3vw;
-  top: 16vh;
+  right: 50%;
   background-image: url("/assets/archive-chamber.webp");
 }
 
 body:has(.hero#home)::after {
-  right: -3vw;
-  bottom: 6vh;
+  left: 50%;
   background-image: url("/assets/archive-garden.webp");
 }
 
@@ -2511,6 +2511,6 @@ body:has(.hero#home)::after {
   body:has(.hero#home)::before,
   body:has(.hero#home)::after {
     width: 45vw;
-    opacity: .045;
+    opacity: .035;
   }
 }
